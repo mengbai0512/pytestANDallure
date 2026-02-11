@@ -1,0 +1,30 @@
+# 1、以test开头的函数、方法、类和模块
+# 2、包的名字其实可以不以test开头，但是很多人还是习惯用test_case来描述了
+# 3、唯有模块名称可以test结尾，但是一般我们不会这么做的
+# 如果想要改变用例收集规则，需要在pytest.ini中做配置，pytest.ini文件是pytest配置文件，放在工程目录下
+# 一般只有一个
+# [pytest]
+# python_files = abc_*.py    # 修改测试文件匹配规则（默认：test_*.py或*_test.py）
+# python_classes = Login*    # 修改测试类匹配规则（默认：Test开头）
+# python_functions = case*   # 修改测试方法匹配规则（默认：test开头）
+# testpaths = tests          # 指定默认搜索目录
+# norecursedirs = .git docs  # 排除不搜索的目录
+
+
+# 前置预习：pytest基本命令是：pytest -vs
+def test_case01():
+    print('测试用例01被执行了。')
+    assert 1 == 1
+
+test_case01()  # 依然把它当作普通函数去调用的，不是pytest函数
+# pytest的函数必须是在cmd终端里运行
+
+class TestCases:
+    def test_case01(self):
+        print('测试中种的用例01被执行了。')
+        assert 1 == 1
+    def test_case02(self):
+        print('测试类中的用例02被执行了。')
+        assert 1 == 1
+    def case03(self):
+        ...

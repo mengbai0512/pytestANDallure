@@ -1,0 +1,39 @@
+基本命令：pytest  作用：收集并执行符合规则的所有用例，如果要用参数，则是 pytest -vs这种
+参数v：以详细的结果报告显示控制台（如果不加-v，模式是基本显示模式，极简模式参数是q）
+参数s：如果测试用例中用print语句，那么如果你想要显示你的print语句，必须加该参数
+pytest -vs
+
+1、指令【目录】执行的命令如下：
+pytest -vs ./test_cases
+pytest -vs "./test_cases"  # windows操作系统的cmd窗口只支持双引号哦
+pytest -vs ./cases ./test_cases  # 多个目录之间空格隔开
+
+2、指定【模块】执行的命令如下：
+假设cases下有100个测试模块文件，我只执行test_01.py里的
+pytest -vs ./cases/test_01.py
+pytest -vs "./cases/test_01.py"
+
+3、指定【类】执行的命令如下：
+pytest -vs ./cases/test_01.py::TestCase
+
+4、指定【方法】执行的命令如下：
+pytest -vs ./cases/test_01.py::TestCase::test_case_01
+
+5、指定【函数】执行的命令如下：
+pytest -vs ./cases/test_01.py::test_case
+
+-k参数，支持一些运算符 and or not
+
+# 1、只执行包含deyunce的
+pytest -vs -k "deyunce"
+# 收集还是收集了4个，但是只执行1个，其他反选deselect
+
+# 不执行包含test_deyunce的
+pytest -vs -k "not test_deyunce"
+
+# 执行test_case_01、test_case_02
+pytest -vs -k "test_case_01 or test_case_02"
+
+# -k参数我个人觉得自动化测试的时候，调试pytest用例的时候挺实用的
+# 比如我修改了某个脚本，要回归自测下，只想测这一个用例，就用-k
+# 虽然也可以用指定测试函数或方法的方式，但是路径太长，用-k更方便
